@@ -1,0 +1,24 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fayllarni joyiga qo'yish
+        run: |
+          mkdir -p src/main/java/uz/bloody src/main/resources
+          if [ -f BloodyVisual.java ]; then mv BloodyVisual.java src/main/java/uz/bloody/; fi
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BloodyVisual
+          path: build/libs/*.jar
