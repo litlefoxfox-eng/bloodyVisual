@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"bloodyvisual","version":"0.1.0","name":"BloodyVisual","environment":"client",
+ "entrypoints":{"client":["uz.bloody.BloodyVisual"]},
+ "depends":{"minecraft":"1.21.1","fabricloader":">=0.16.0","fabric-api":"*"}}
